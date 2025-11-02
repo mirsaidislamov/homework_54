@@ -9,7 +9,7 @@ class Category(models.Model):
                                    verbose_name='Описание категории')
 
     def __str__(self):
-        return f'{self.id}{self.name}'
+        return f'{self.id} - {self.name}'
 
 
 class Product(models.Model):
@@ -29,6 +29,6 @@ class Product(models.Model):
     image = models.URLField(verbose_name='Ссылка на изображение')
 
     def __str__(self):
-        return f'{self.id}{self.name}'
+        return f'{self.id} - {self.name}'
 
 
