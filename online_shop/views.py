@@ -21,4 +21,14 @@ def category_add_view(request):
         return  redirect('products_list')
 
 def product_add_view(request):
-    pass
+    if request.method == 'GET':
+        category = Category.objects.all()
+        return render(request, 'product_add.html', {'category': category})
+    elif request.method == 'POST':
+        name = request.POST.get('name')
+        description = request.POST.get('description')
+        category_id = request.POST.get('category_id')
+        price = request.POST.get('price')
+        image = request.POST.get('image')
+        product = Product.objects.create(name=name, description=description, price=price, image=image, category_id=category_id)
+        return redirect('product_detail', pk=product.id)
