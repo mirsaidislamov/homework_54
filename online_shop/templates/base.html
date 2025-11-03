@@ -18,9 +18,9 @@
         </button>
         <div class="collapse navbar-collapse d-flex-lg flex-row-reverse" id="navbarNavAltMarkup">
           <div class="navbar-nav">
-            <a class="nav-link" aria-current="page" href="#">Товары</a>
+            <a class="nav-link" aria-current="page" href="{% url 'products_list' %}">Товары</a>
             <a class="nav-link" href="#">Добавить товар</a>
-            <a class="nav-link" href="#">Добавить категорию</a>
+            <a class="nav-link" href="{% url 'category_add' %}">Добавить категорию</a>
           </div>
         </div>
       </div>
