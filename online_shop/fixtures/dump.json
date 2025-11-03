@@ -1,0 +1,72 @@
+[
+{
+  "model": "online_shop.category",
+  "pk": 1,
+  "fields": {
+    "name": "Обувь",
+    "description": ""
+  }
+},
+{
+  "model": "online_shop.category",
+  "pk": 2,
+  "fields": {
+    "name": "Куртки",
+    "description": ""
+  }
+},
+{
+  "model": "online_shop.product",
+  "pk": 1,
+  "fields": {
+    "name": "БОТИНКИ SALEWA MS PUEZ 2 MID PTX",
+    "description": "Мужские ботинки Puez 2 Mid Powertex имеет прогрессивный, эстетичный дизайн, который обеспечивает плавный перекат стопы и длительный комфорт для универсального использования в городе или дикой горной местности.",
+    "category": 1,
+    "created_at": "2025-11-02T16:26:27.555Z",
+    "price": "19100.00",
+    "image": "https://sportexpert.kg/wp-content/uploads/2025/08/Puez-2-Mid-Powertex-Boot-Men2.jpg"
+  }
+},
+{
+  "model": "online_shop.product",
+  "pk": 4,
+  "fields": {
+    "name": "Test",
+    "description": "Test description",
+    "category": 1,
+    "created_at": "2025-11-02T17:56:57.718Z",
+    "price": "100.00",
+    "image": "https://www.w3schools.com/css/img_5terre.jpg"
+  }
+},
+{
+  "model": "online_shop.product",
+  "pk": 5,
+  "fields": {
+    "name": "КУРТКА МУЖСКАЯ BLIZZARD BERWANG SKI M JKT",
+    "description": "Мужская горнолыжная куртка BLIZZARD BERWANG выполнена в современном спортивном дизайне. Сильная сторона куртки — отличная водонепроницаемость и воздухопроницаемость. Благодаря классическому крою, водонепроницаемая куртка подходит любому типу телосложения. Ветровка для катания на лыжах — гарантия максимальной свободы движений. Куртка с капюшоном надёжно защитит в морозную погоду.",
+    "category": 2,
+    "created_at": "2025-11-03T10:54:58.972Z",
+    "price": "28130.00",
+    "image": "https://sportexpert.kg/wp-content/uploads/2025/09/BLIZZARD-Ski-Jacket-Berwang-red-241003.jpg"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$OvdGtA4i0jQv83HpsSeJtb$ri9dRGrXX1UHgEN2eUImJkQYPXyUkj64Q6kgjMoVBKs=",
+    "last_login": "2025-11-02T16:06:10.646Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-11-02T16:05:47.681Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
