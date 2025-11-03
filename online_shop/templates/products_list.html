@@ -12,7 +12,7 @@
                     <h5 class="card-title mt-auto">{{ product.name }}</h5>
                     <p class="card-text">{{ product.category.name }}</p>
                       <p class="h-6">{{ product.price|floatformat:0 }} <small class="text-body-secondary">сом</small></p>
-                    <a href="#" class="btn btn-primary">Подробнее...</a>
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">Подробнее...</a>
                   </div>
                 </div>
             </div>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <div class="card mb-3" style="max-width: 800px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{ product.image }}" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">Цена: {{ product.price|floatformat:0 }} сом</p>
+        <p class="card-text"><small class="text-body-secondary">{{ product.category.name }}</small></p>
+        <p class="card-text">{{ product.description }}</p>
+        <p class="card-text"><small class="text-body-secondary">Добавлено: {{ product.created_at }}</small></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
