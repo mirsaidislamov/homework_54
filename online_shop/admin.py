@@ -18,6 +18,7 @@ class ProductAdmin(admin.ModelAdmin):
                     'created_at',
                     'price',
                     'image',
+                    'stock'
                     )
     list_filter = ('name',)
     search_fields = ('name',)

@@ -23,10 +23,12 @@ class Product(models.Model):
                                  verbose_name='Категория товара')
     created_at = models.DateTimeField(auto_now_add=True,
                                       verbose_name='Дата создания')
-    price = models.DecimalField(max_digits=10,
+    price = models.DecimalField(max_digits=7,
                                 decimal_places=2,
                                 verbose_name='Цена товара')
     image = models.URLField(verbose_name='Ссылка на изображение')
+    stock = models.PositiveIntegerField(default=0,
+                                        verbose_name='Остаток товара')
 
     def __str__(self):
         return f'{self.id} - {self.name}'
