@@ -14,6 +14,7 @@
         <p class="card-text">Цена: {{ product.price|floatformat:0 }} сом</p>
         <p class="card-text"><small class="text-body-secondary">{{ product.category.name }}</small></p>
         <p class="card-text">{{ product.description }}</p>
+          <p class="card-text"><small class="text-body-secondary">Наличие на складе: {{ product.stock }}</small></p>
         <p class="card-text"><small class="text-body-secondary">Добавлено: {{ product.created_at }}</small></p>
       </div>
     </div>

@@ -3,7 +3,7 @@ from online_shop.models import Product, Category
 
 
 def products_view(request):
-    products = Product.objects.all()
+    products = Product.objects.filter(stock__gte=1)
     context = {'products': products}
     return render(request, 'products_list.html', context)
 
@@ -30,5 +30,6 @@ def product_add_view(request):
         category_id = request.POST.get('category_id')
         price = request.POST.get('price')
         image = request.POST.get('image')
-        product = Product.objects.create(name=name, description=description, price=price, image=image, category_id=category_id)
+        stock = request.POST.get('stock')
+        product = Product.objects.create(name=name, description=description, price=price, image=image, category_id=category_id, stock=stock)
         return redirect('product_detail', pk=product.id)
