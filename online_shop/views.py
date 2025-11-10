@@ -37,4 +37,15 @@ def product_add_view(request):
         else:
             return render(request, 'product_add.html', {'form': form})
 
+def product_edit_view(request, *args, pk, **kwargs):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == 'GET':
+        form = ProductForm(instance=product)
+        return render(request, 'product_edit.html', {'form': form})
+    elif request.method == 'POST':
+        form = ProductForm(data=request.POST, instance=product)
+        if form.is_valid():
+            product = form.save()
+            return redirect('product_detail', pk=product.id)
+
 

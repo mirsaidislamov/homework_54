@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактирование товара{% endblock %}
+
+{% block content %}
+    <h1>Отредактируйте товар</h1>
+    <form method="POST">
+        {% include 'partial/online_shop_form.html' with button_name='Обновить' %}
+    </form>
+{% endblock %}
