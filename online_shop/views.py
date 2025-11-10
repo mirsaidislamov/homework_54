@@ -7,7 +7,7 @@ from online_shop.models import Product, Category
 
 
 def products_view(request):
-    products = Product.objects.filter(stock__gte=1)
+    products = Product.objects.filter(stock__gte=1).order_by('category__name', 'name')
     context = {'products': products}
     return render(request, 'products_list.html', context)
 

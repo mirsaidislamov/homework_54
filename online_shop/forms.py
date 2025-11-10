@@ -1,4 +1,5 @@
 from django import forms
+from django.core.exceptions import ValidationError
 
 from online_shop.models import Category, Product
 
@@ -55,3 +56,11 @@ class ProductForm(forms.ModelForm):
                 'min': 0
             })
         }
+
+    def clean_price(self):
+        price = self.cleaned_data.get('price')
+        if price is None:
+            raise ValidationError('Укажите цену товара!')
+        if price <= 0:
+            raise ValidationError('Цена должна быть больше 0!')
+        return price
