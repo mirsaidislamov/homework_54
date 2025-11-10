@@ -48,4 +48,11 @@ def product_edit_view(request, *args, pk, **kwargs):
             product = form.save()
             return redirect('product_detail', pk=product.id)
 
+def product_delete_view(request, *args, pk, **kwargs):
+    product = get_object_or_404(Product, pk=pk)
+    if request.method == 'GET':
+        return render(request, 'product_delete.html', {'product': product})
+    elif request.method == 'POST':
+        product.delete()
+        return redirect('products_list')
 
