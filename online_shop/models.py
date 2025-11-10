@@ -9,7 +9,7 @@ class Category(models.Model):
                                    verbose_name='Описание категории')
 
     def __str__(self):
-        return f'{self.id} - {self.name}'
+        return self.name
 
 
 class Product(models.Model):
@@ -31,6 +31,6 @@ class Product(models.Model):
                                         verbose_name='Остаток товара')
 
     def __str__(self):
-        return f'{self.id} - {self.name}'
+        return self.name
 
 
