@@ -1,4 +1,8 @@
+from itertools import product
+
 from django.shortcuts import render, get_object_or_404, redirect
+
+from online_shop.forms import CategoryForm, ProductForm
 from online_shop.models import Product, Category
 
 
@@ -13,7 +17,8 @@ def product_view(request, *args, pk, **kwargs):
 
 def category_add_view(request):
     if request.method == 'GET':
-        return render(request, 'category_add.html')
+        form = CategoryForm()
+        return render(request, 'category_add.html', {'form': form})
     elif request.method == 'POST':
         name = request.POST.get('name')
         description = request.POST.get('description')
@@ -22,14 +27,14 @@ def category_add_view(request):
 
 def product_add_view(request):
     if request.method == 'GET':
-        category = Category.objects.all()
-        return render(request, 'product_add.html', {'category': category})
+        form = ProductForm()
+        return render(request, 'product_add.html', {'form': form})
     elif request.method == 'POST':
-        name = request.POST.get('name')
-        description = request.POST.get('description')
-        category_id = request.POST.get('category_id')
-        price = request.POST.get('price')
-        image = request.POST.get('image')
-        stock = request.POST.get('stock')
-        product = Product.objects.create(name=name, description=description, price=price, image=image, category_id=category_id, stock=stock)
-        return redirect('product_detail', pk=product.id)
+        form = ProductForm(data=request.POST)
+        if form.is_valid():
+            new_product = form.save()
+            return redirect('product_detail', pk=new_product.id)
+        else:
+            return render(request, 'product_add.html', {'form': form})
+
+

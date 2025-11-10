@@ -3,16 +3,8 @@
 {% block title %}Создание категории{% endblock %}
 
 {% block content %}
+    <h1>Новая категория</h1>
     <form method="POST" action="">
-        {% csrf_token %}
-        <p>
-            <label for="name">Название:</label>
-            <input class="form-control" type="text" placeholder="Название категории" name="name" id="name" required>
-        </p>
-        <p>
-            <label for="description">Описание:</label>
-            <textarea class="form-control" placeholder="Описание категории" name="description" id="description" rows="10"></textarea>
-        </p>
-        <button type="submit" class="btn btn-primary mb-3">Создать</button>
+        {% include 'partial/online_shop_form.html' with button_name='Создать' %}
     </form>
 {% endblock %}

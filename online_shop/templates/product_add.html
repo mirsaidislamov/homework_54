@@ -3,43 +3,8 @@
 {% block title %}Создание товара{% endblock %}
 
 {% block content %}
+    <h1>Добавьте новый товар!</h1>
     <form method="POST" action="">
-        {% csrf_token %}
-        <p>
-            <label for="name">Название:</label>
-            <input class="form-control" type="text" placeholder="Название товара" name="name" id="name" required>
-        </p>
-
-        <p>
-            <label for="description">Описание:</label>
-            <textarea class="form-control" placeholder="Описание товара" name="description" id="description" rows="10"></textarea>
-        </p>
-
-        <p>
-            <label for="category_id">Категория:</label>
-            <select class="form-select" name="category_id" id="category_id" required>
-                {% for cat in category %}
-                    <option value="{{ cat.id }}">{{ cat.name }}</option>
-                {% endfor %}
-            </select>
-
-        </p>
-
-        <p>
-            <label for="price">Цена:</label>
-            <input class="form-control" type="number" min="0" placeholder="Цена товара" name="price" id="price" required>
-        </p>
-
-        <p>
-            <label for="image">Картинка:</label>
-            <input class="form-control" type="url" placeholder="Ссылка на изображение" name="image" id="image" required>
-        </p>
-    
-        <p>
-            <label for="stock">Количество:</label>
-            <input class="form-control" type="number" placeholder="Наличие на складе" name="stock" id="stock">
-        </p>
-
-        <button type="submit" class="btn btn-primary mb-3">Создать</button>
+        {% include 'partial/online_shop_form.html' with button_name='Создать' %}
     </form>
 {% endblock %}
